@@ -1,0 +1,799 @@
+AI Prompt: Build an Enterprise-Grade Gated Community Management Platform
+
+Project Name
+
+Colny – AI Powered Smart Community Platform
+
+Vision
+
+Build a modern, scalable SaaS platform that digitizes every aspect of gated community management. The platform should serve residents, apartment associations, builders, facility management companies, security staff, and service providers.
+
+The application must be designed to scale from 10 communities to over 10 lakh homes across India while maintaining high performance, security, and reliability.
+
+⸻
+
+Technology Stack
+
+Frontend
+
+* React (Latest)
+* Next.js
+* TypeScript
+* Tailwind CSS
+* shadcn/ui
+* Framer Motion
+* React Query
+* Zustand
+
+Backend
+
+* Node.js
+* NestJS
+* PostgreSQL
+* Redis
+* Prisma ORM
+* WebSockets
+* REST API
+* GraphQL support
+
+Authentication
+
+* JWT
+* OAuth
+* Google Login
+* Apple Login
+* Mobile OTP Login
+* Multi-factor Authentication
+
+Storage
+
+* AWS S3 compatible storage
+* Image optimization
+
+Notifications
+
+* Firebase Push Notifications
+* SMS Integration
+* Email Integration
+* WhatsApp Integration
+
+Payments
+
+* Razorpay
+* Stripe
+* UPI
+* AutoPay
+
+Maps
+
+* Google Maps
+
+Analytics
+
+* Dashboard Analytics
+* Real-time Charts
+
+Deployment
+
+* Docker
+* Kubernetes Ready
+* CI/CD
+* Multi-tenant SaaS Architecture
+
+⸻
+
+Design Style
+
+Build a premium UI similar to:
+
+* Apple
+* Notion
+* Linear
+* Airbnb
+* Stripe Dashboard
+
+Design Requirements
+
+* Modern
+* Minimal
+* Smooth animations
+* Dark Mode
+* Light Mode
+* Responsive
+* Mobile First
+* Tablet Support
+* Desktop Support
+
+Use rounded cards, beautiful gradients, premium typography, glassmorphism where appropriate, and subtle shadows.
+
+⸻
+
+User Roles
+
+Create separate portals with role-based access control.
+
+1. Super Admin
+
+Can manage everything.
+
+2. Company Admin
+
+Manages multiple communities.
+
+3. Community Admin
+
+Apartment association.
+
+4. Builder
+
+Can manage projects before handover.
+
+5. Facility Manager
+
+Maintenance staff management.
+
+6. Security Guard
+
+Visitor management.
+
+7. Resident
+
+Daily usage.
+
+8. Tenant
+
+Limited permissions.
+
+9. Owner
+
+Full property control.
+
+10. Service Provider
+
+Electrician
+
+Plumber
+
+Housekeeping
+
+Laundry
+
+Food
+
+Water Supply
+
+Milk
+
+Cleaning
+
+Pest Control
+
+11. Vendor
+
+Marketplace seller.
+
+⸻
+
+Dashboard
+
+Create a beautiful dashboard showing
+
+Total Communities
+
+Total Flats
+
+Occupied Flats
+
+Vacant Flats
+
+Residents
+
+Visitors Today
+
+Complaints
+
+Pending Complaints
+
+Collection Status
+
+Maintenance Due
+
+Revenue
+
+Monthly Collection
+
+Security Alerts
+
+Parking Usage
+
+Amenities Booked
+
+Service Requests
+
+Weather Widget
+
+Announcements
+
+Recent Activities
+
+⸻
+
+Resident Mobile App
+
+Dashboard
+
+Digital Resident ID
+
+Visitor Management
+
+Invite Guests
+
+QR Visitor Pass
+
+Package Tracking
+
+Maintenance Bills
+
+Pay Maintenance
+
+Invoices
+
+Receipts
+
+Complaints
+
+Track Complaint Status
+
+Community Notice Board
+
+Emergency Contacts
+
+Polls
+
+Events
+
+Festival Announcements
+
+Community Chat
+
+Marketplace
+
+Buy and Sell
+
+Classifieds
+
+Documents
+
+Meeting Minutes
+
+Society Rules
+
+Parking
+
+Vehicle Management
+
+Guest Parking
+
+Book Amenities
+
+Clubhouse
+
+Swimming Pool
+
+Gym
+
+Indoor Games
+
+Tennis Court
+
+Cricket Nets
+
+Power Backup Status
+
+Water Tank Status
+
+Generator Alerts
+
+AI Chat Assistant
+
+Maintenance History
+
+Digital Wallet
+
+Referral Rewards
+
+Resident Profile
+
+Family Members
+
+Pets
+
+Emergency Contacts
+
+SOS Button
+
+⸻
+
+Security Guard App
+
+Visitor Entry
+
+QR Scan
+
+Face Capture
+
+Vehicle Entry
+
+Delivery Entry
+
+Maid Entry
+
+Driver Entry
+
+Domestic Staff
+
+Cab Entry
+
+Courier Entry
+
+Watch List
+
+Blacklist
+
+Emergency Alert
+
+Panic Button
+
+Visitor History
+
+Live Occupancy
+
+Parking Verification
+
+⸻
+
+Apartment Admin Portal
+
+Resident Management
+
+Flat Management
+
+Tower Management
+
+Parking Allocation
+
+Visitor Logs
+
+Complaint Management
+
+Maintenance Billing
+
+Late Fees
+
+Receipts
+
+Accounting
+
+Income
+
+Expense
+
+Bank Reconciliation
+
+Meeting Management
+
+Voting
+
+Polls
+
+Digital Notices
+
+Asset Register
+
+AMC Management
+
+Staff Management
+
+Payroll
+
+Attendance
+
+Vendor Management
+
+Reports
+
+Analytics
+
+Audit Logs
+
+Role Management
+
+Document Management
+
+Inventory
+
+Approvals
+
+⸻
+
+Builder Portal
+
+Project Management
+
+Tower Progress
+
+Inventory
+
+Flat Allocation
+
+CRM
+
+Lead Management
+
+Customer Journey
+
+Possession Workflow
+
+Digital Handover
+
+Warranty Tracking
+
+Builder Announcements
+
+Interior Partners
+
+Move-in Scheduling
+
+⸻
+
+Facility Management
+
+Housekeeping
+
+Electricians
+
+Plumbers
+
+Garden Staff
+
+Security
+
+Attendance
+
+GPS Tracking
+
+Task Assignment
+
+Task Completion
+
+Inspection Checklist
+
+Inventory
+
+Purchase Orders
+
+AMC
+
+Equipment Maintenance
+
+Payroll
+
+Shift Scheduling
+
+Performance Tracking
+
+⸻
+
+Marketplace
+
+Residents can order
+
+Milk
+
+Groceries
+
+Medicines
+
+Laundry
+
+Water Cans
+
+Gas
+
+Electrician
+
+Painter
+
+Car Wash
+
+House Cleaning
+
+Interior Design
+
+Home Automation
+
+Insurance
+
+Loan Services
+
+Restaurants
+
+Salon
+
+Pet Care
+
+Each vendor has
+
+Profile
+
+Reviews
+
+Ratings
+
+Bookings
+
+Payments
+
+Subscriptions
+
+Analytics
+
+⸻
+
+AI Features
+
+Integrate AI throughout the platform.
+
+AI Community Assistant
+
+Residents can ask:
+
+What is my maintenance due?
+
+Book clubhouse tomorrow.
+
+Raise a complaint.
+
+Show visitor history.
+
+Download invoices.
+
+What events are happening this weekend?
+
+Find society rules.
+
+AI Complaint Categorization
+
+AI Auto Reply
+
+AI Resident Support
+
+AI Facility Scheduler
+
+AI Predictive Maintenance
+
+AI Analytics
+
+AI Financial Insights
+
+AI Fraud Detection
+
+AI Visitor Risk Score
+
+AI Smart Search
+
+AI Meeting Minutes Generator
+
+AI Translation
+
+Support English, Telugu, Hindi and other Indian languages.
+
+⸻
+
+Smart Automation
+
+Automatic Maintenance Reminders
+
+Late Fee Calculation
+
+Recurring Bills
+
+Auto Invoices
+
+Payment Follow-ups
+
+WhatsApp Reminders
+
+Email Notifications
+
+SMS Alerts
+
+Push Notifications
+
+Birthday Wishes
+
+Festival Greetings
+
+Visitor Approval Workflow
+
+⸻
+
+Analytics
+
+Revenue
+
+Expenses
+
+Collections
+
+Pending Payments
+
+Occupancy
+
+Complaint Trends
+
+Visitor Analytics
+
+Amenity Usage
+
+Community Engagement
+
+Vendor Performance
+
+Security Reports
+
+Financial Reports
+
+Export PDF
+
+Export Excel
+
+⸻
+
+Subscription Plans
+
+Starter
+
+Professional
+
+Enterprise
+
+Pricing should be configurable from the admin panel.
+
+⸻
+
+Multi-Tenant SaaS
+
+Each community should have:
+
+Own Database Isolation (or secure tenant separation)
+
+Own Branding
+
+Own Logo
+
+Own Theme
+
+Own Domain
+
+Own Settings
+
+Own Users
+
+Own Billing
+
+⸻
+
+Security
+
+Role-Based Access Control
+
+Encrypted Data
+
+Audit Logs
+
+Rate Limiting
+
+API Security
+
+SQL Injection Protection
+
+XSS Protection
+
+CSRF Protection
+
+Secure File Uploads
+
+Daily Backups
+
+⸻
+
+Performance
+
+Support
+
+10 lakh homes
+
+50,000 concurrent users
+
+Fast loading
+
+Lazy loading
+
+Caching
+
+CDN support
+
+Pagination
+
+Optimized APIs
+
+⸻
+
+Future Integrations
+
+Smart Door Locks
+
+IoT Sensors
+
+CCTV
+
+ANPR Vehicle Recognition
+
+EV Charging
+
+Solar Monitoring
+
+Water Meter
+
+Electric Meter
+
+Smart Attendance
+
+Biometric Devices
+
+RFID
+
+Access Control
+
+Intercom
+
+WhatsApp Bot
+
+Voice Assistant
+
+Open APIs for third-party integrations.
+
+⸻
+
+Deliverables
+
+Build the application in phases.
+
+Phase 1
+
+* Authentication
+* User Management
+* Resident App
+* Admin Dashboard
+* Security App
+* Visitor Management
+* Complaints
+* Maintenance Billing
+
+Phase 2
+
+* Marketplace
+* Facility Management
+* Builder Portal
+* Analytics
+* AI Assistant
+
+Phase 3
+
+* IoT Integrations
+* Smart Automation
+* Enterprise Features
+* Multi-city SaaS deployment
+
+Generate clean, modular, production-ready TypeScript code with comprehensive documentation, automated tests, API documentation, seed data, and a polished, responsive UI. Maintain a scalable folder structure, reusable components, and follow industry best practices for performance, accessibility, and security.
