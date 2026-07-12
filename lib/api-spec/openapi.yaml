@@ -3,13 +3,29 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Colny community management API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: dashboard
+    description: Aggregate stats
+  - name: flats
+    description: Flats and towers
+  - name: residents
+    description: Residents
+  - name: visitors
+    description: Visitor management
+  - name: complaints
+    description: Complaints
+  - name: bills
+    description: Maintenance bills
+  - name: notices
+    description: Notice board
+  - name: amenities
+    description: Amenities and bookings
 paths:
   /healthz:
     get:
@@ -24,7 +40,571 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /dashboard/summary:
+    get:
+      operationId: getDashboardSummary
+      tags: [dashboard]
+      summary: Get dashboard summary stats
+      responses:
+        "200":
+          description: Summary stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardSummary"
+
+  /flats:
+    get:
+      operationId: listFlats
+      tags: [flats]
+      summary: List all flats
+      responses:
+        "200":
+          description: List of flats
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Flat"
+    post:
+      operationId: createFlat
+      tags: [flats]
+      summary: Create a flat
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FlatInput"
+      responses:
+        "201":
+          description: Created flat
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Flat"
+
+  /flats/{id}:
+    get:
+      operationId: getFlat
+      tags: [flats]
+      summary: Get a flat by id
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      responses:
+        "200":
+          description: Flat
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Flat"
+        "404":
+          description: Not found
+    patch:
+      operationId: updateFlat
+      tags: [flats]
+      summary: Update a flat
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FlatUpdate"
+      responses:
+        "200":
+          description: Updated flat
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Flat"
+        "404":
+          description: Not found
+    delete:
+      operationId: deleteFlat
+      tags: [flats]
+      summary: Delete a flat
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+
+  /residents:
+    get:
+      operationId: listResidents
+      tags: [residents]
+      summary: List residents
+      responses:
+        "200":
+          description: List of residents
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Resident"
+    post:
+      operationId: createResident
+      tags: [residents]
+      summary: Create a resident
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ResidentInput"
+      responses:
+        "201":
+          description: Created resident
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Resident"
+
+  /residents/me:
+    get:
+      operationId: getMyResident
+      tags: [residents]
+      summary: Get the demo logged-in resident
+      responses:
+        "200":
+          description: The current demo resident
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Resident"
+        "404":
+          description: Not found
+
+  /residents/{id}:
+    get:
+      operationId: getResident
+      tags: [residents]
+      summary: Get a resident by id
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      responses:
+        "200":
+          description: Resident
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Resident"
+        "404":
+          description: Not found
+    patch:
+      operationId: updateResident
+      tags: [residents]
+      summary: Update a resident
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ResidentUpdate"
+      responses:
+        "200":
+          description: Updated resident
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Resident"
+        "404":
+          description: Not found
+    delete:
+      operationId: deleteResident
+      tags: [residents]
+      summary: Delete a resident
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+
+  /visitors:
+    get:
+      operationId: listVisitors
+      tags: [visitors]
+      summary: List visitors
+      parameters:
+        - name: residentId
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of visitors
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Visitor"
+    post:
+      operationId: createVisitor
+      tags: [visitors]
+      summary: Invite / log a visitor
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VisitorInput"
+      responses:
+        "201":
+          description: Created visitor
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Visitor"
+
+  /visitors/{id}:
+    patch:
+      operationId: updateVisitor
+      tags: [visitors]
+      summary: Update visitor status (approve, check-in, check-out, deny)
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VisitorUpdate"
+      responses:
+        "200":
+          description: Updated visitor
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Visitor"
+        "404":
+          description: Not found
+    delete:
+      operationId: deleteVisitor
+      tags: [visitors]
+      summary: Delete a visitor entry
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+
+  /complaints:
+    get:
+      operationId: listComplaints
+      tags: [complaints]
+      summary: List complaints
+      parameters:
+        - name: residentId
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of complaints
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Complaint"
+    post:
+      operationId: createComplaint
+      tags: [complaints]
+      summary: File a complaint
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ComplaintInput"
+      responses:
+        "201":
+          description: Created complaint
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Complaint"
+
+  /complaints/{id}:
+    patch:
+      operationId: updateComplaint
+      tags: [complaints]
+      summary: Update complaint status
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ComplaintUpdate"
+      responses:
+        "200":
+          description: Updated complaint
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Complaint"
+        "404":
+          description: Not found
+    delete:
+      operationId: deleteComplaint
+      tags: [complaints]
+      summary: Delete a complaint
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+
+  /bills:
+    get:
+      operationId: listBills
+      tags: [bills]
+      summary: List maintenance bills
+      parameters:
+        - name: residentId
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of bills
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MaintenanceBill"
+    post:
+      operationId: createBill
+      tags: [bills]
+      summary: Create a maintenance bill
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MaintenanceBillInput"
+      responses:
+        "201":
+          description: Created bill
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MaintenanceBill"
+
+  /bills/{id}:
+    patch:
+      operationId: updateBill
+      tags: [bills]
+      summary: Update a bill (e.g. mark as paid)
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MaintenanceBillUpdate"
+      responses:
+        "200":
+          description: Updated bill
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MaintenanceBill"
+        "404":
+          description: Not found
+    delete:
+      operationId: deleteBill
+      tags: [bills]
+      summary: Delete a bill
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+
+  /notices:
+    get:
+      operationId: listNotices
+      tags: [notices]
+      summary: List community notices
+      responses:
+        "200":
+          description: List of notices
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Notice"
+    post:
+      operationId: createNotice
+      tags: [notices]
+      summary: Post a notice
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NoticeInput"
+      responses:
+        "201":
+          description: Created notice
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Notice"
+
+  /notices/{id}:
+    delete:
+      operationId: deleteNotice
+      tags: [notices]
+      summary: Delete a notice
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+
+  /amenities:
+    get:
+      operationId: listAmenities
+      tags: [amenities]
+      summary: List amenities
+      responses:
+        "200":
+          description: List of amenities
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Amenity"
+    post:
+      operationId: createAmenity
+      tags: [amenities]
+      summary: Create an amenity
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AmenityInput"
+      responses:
+        "201":
+          description: Created amenity
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Amenity"
+
+  /bookings:
+    get:
+      operationId: listBookings
+      tags: [amenities]
+      summary: List amenity bookings
+      parameters:
+        - name: residentId
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of bookings
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Booking"
+    post:
+      operationId: createBooking
+      tags: [amenities]
+      summary: Book an amenity
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BookingInput"
+      responses:
+        "201":
+          description: Created booking
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Booking"
+
+  /bookings/{id}:
+    patch:
+      operationId: updateBooking
+      tags: [amenities]
+      summary: Update a booking (e.g. cancel)
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BookingUpdate"
+      responses:
+        "200":
+          description: Updated booking
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Booking"
+        "404":
+          description: Not found
+    delete:
+      operationId: deleteBooking
+      tags: [amenities]
+      summary: Delete a booking
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+
 components:
+  parameters:
+    IdParam:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+
   schemas:
     HealthStatus:
       type: object
@@ -34,3 +614,341 @@ components:
       required:
         - status
 
+    DashboardSummary:
+      type: object
+      required:
+        - totalFlats
+        - occupiedFlats
+        - vacantFlats
+        - totalResidents
+        - visitorsToday
+        - openComplaints
+        - pendingBills
+        - overdueBills
+        - collectedThisMonth
+        - dueThisMonth
+        - upcomingBookings
+        - pinnedNotices
+      properties:
+        totalFlats: { type: integer }
+        occupiedFlats: { type: integer }
+        vacantFlats: { type: integer }
+        totalResidents: { type: integer }
+        visitorsToday: { type: integer }
+        openComplaints: { type: integer }
+        pendingBills: { type: integer }
+        overdueBills: { type: integer }
+        collectedThisMonth: { type: number }
+        dueThisMonth: { type: number }
+        upcomingBookings: { type: integer }
+        pinnedNotices:
+          type: array
+          items:
+            $ref: "#/components/schemas/Notice"
+
+    Flat:
+      type: object
+      required:
+        - id
+        - unitNumber
+        - tower
+        - floor
+        - type
+        - status
+        - createdAt
+      properties:
+        id: { type: integer }
+        unitNumber: { type: string }
+        tower: { type: string }
+        floor: { type: integer }
+        type: { type: string, enum: [1bhk, 2bhk, 3bhk, 4bhk, penthouse] }
+        status: { type: string, enum: [occupied, vacant] }
+        createdAt: { type: string, format: date-time }
+
+    FlatInput:
+      type: object
+      required: [unitNumber, tower, floor, type, status]
+      properties:
+        unitNumber: { type: string, minLength: 1 }
+        tower: { type: string, minLength: 1 }
+        floor: { type: integer }
+        type: { type: string, enum: [1bhk, 2bhk, 3bhk, 4bhk, penthouse] }
+        status: { type: string, enum: [occupied, vacant] }
+
+    FlatUpdate:
+      type: object
+      properties:
+        unitNumber: { type: string, minLength: 1 }
+        tower: { type: string, minLength: 1 }
+        floor: { type: integer }
+        type: { type: string, enum: [1bhk, 2bhk, 3bhk, 4bhk, penthouse] }
+        status: { type: string, enum: [occupied, vacant] }
+
+    Resident:
+      type: object
+      required:
+        - id
+        - name
+        - email
+        - phone
+        - role
+        - flatId
+        - flatLabel
+        - avatarUrl
+        - createdAt
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        email: { type: string }
+        phone: { type: string }
+        role: { type: string, enum: [owner, tenant] }
+        flatId: { type: integer }
+        flatLabel: { type: string }
+        avatarUrl: { type: ["string", "null"] }
+        createdAt: { type: string, format: date-time }
+
+    ResidentInput:
+      type: object
+      required: [name, email, phone, role, flatId]
+      properties:
+        name: { type: string, minLength: 1 }
+        email: { type: string }
+        phone: { type: string, minLength: 1 }
+        role: { type: string, enum: [owner, tenant] }
+        flatId: { type: integer }
+        avatarUrl: { type: string }
+
+    ResidentUpdate:
+      type: object
+      properties:
+        name: { type: string, minLength: 1 }
+        email: { type: string }
+        phone: { type: string, minLength: 1 }
+        role: { type: string, enum: [owner, tenant] }
+        flatId: { type: integer }
+        avatarUrl: { type: string }
+
+    Visitor:
+      type: object
+      required:
+        - id
+        - name
+        - phone
+        - purpose
+        - residentId
+        - residentName
+        - flatLabel
+        - status
+        - vehicleNumber
+        - expectedAt
+        - checkedInAt
+        - checkedOutAt
+        - createdAt
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        phone: { type: string }
+        purpose: { type: string, enum: [guest, delivery, cab, maid, driver, service, other] }
+        residentId: { type: integer }
+        residentName: { type: string }
+        flatLabel: { type: string }
+        status: { type: string, enum: [pending, approved, denied, checked_in, checked_out] }
+        vehicleNumber: { type: ["string", "null"] }
+        expectedAt: { type: ["string", "null"], format: date-time }
+        checkedInAt: { type: ["string", "null"], format: date-time }
+        checkedOutAt: { type: ["string", "null"], format: date-time }
+        createdAt: { type: string, format: date-time }
+
+    VisitorInput:
+      type: object
+      required: [name, phone, purpose, residentId]
+      properties:
+        name: { type: string, minLength: 1 }
+        phone: { type: string, minLength: 1 }
+        purpose: { type: string, enum: [guest, delivery, cab, maid, driver, service, other] }
+        residentId: { type: integer }
+        vehicleNumber: { type: string }
+        expectedAt: { type: string, format: date-time }
+
+    VisitorUpdate:
+      type: object
+      properties:
+        status: { type: string, enum: [pending, approved, denied, checked_in, checked_out] }
+        vehicleNumber: { type: string }
+
+    Complaint:
+      type: object
+      required:
+        - id
+        - title
+        - description
+        - category
+        - priority
+        - status
+        - residentId
+        - residentName
+        - flatLabel
+        - createdAt
+        - updatedAt
+      properties:
+        id: { type: integer }
+        title: { type: string }
+        description: { type: string }
+        category: { type: string, enum: [plumbing, electrical, security, housekeeping, noise, parking, other] }
+        priority: { type: string, enum: [low, medium, high] }
+        status: { type: string, enum: [open, in_progress, resolved] }
+        residentId: { type: integer }
+        residentName: { type: string }
+        flatLabel: { type: string }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+
+    ComplaintInput:
+      type: object
+      required: [title, description, category, priority, residentId]
+      properties:
+        title: { type: string, minLength: 1 }
+        description: { type: string }
+        category: { type: string, enum: [plumbing, electrical, security, housekeeping, noise, parking, other] }
+        priority: { type: string, enum: [low, medium, high] }
+        residentId: { type: integer }
+
+    ComplaintUpdate:
+      type: object
+      properties:
+        status: { type: string, enum: [open, in_progress, resolved] }
+        priority: { type: string, enum: [low, medium, high] }
+
+    MaintenanceBill:
+      type: object
+      required:
+        - id
+        - residentId
+        - residentName
+        - flatLabel
+        - period
+        - amount
+        - lateFee
+        - status
+        - dueDate
+        - paidAt
+        - createdAt
+      properties:
+        id: { type: integer }
+        residentId: { type: integer }
+        residentName: { type: string }
+        flatLabel: { type: string }
+        period: { type: string }
+        amount: { type: number }
+        lateFee: { type: number }
+        status: { type: string, enum: [pending, paid, overdue] }
+        dueDate: { type: string, format: date }
+        paidAt: { type: ["string", "null"], format: date-time }
+        createdAt: { type: string, format: date-time }
+
+    MaintenanceBillInput:
+      type: object
+      required: [residentId, period, amount, dueDate]
+      properties:
+        residentId: { type: integer }
+        period: { type: string, minLength: 1 }
+        amount: { type: number }
+        lateFee: { type: number }
+        dueDate: { type: string, format: date }
+
+    MaintenanceBillUpdate:
+      type: object
+      properties:
+        status: { type: string, enum: [pending, paid, overdue] }
+        lateFee: { type: number }
+
+    Notice:
+      type: object
+      required:
+        - id
+        - title
+        - body
+        - category
+        - pinned
+        - createdAt
+      properties:
+        id: { type: integer }
+        title: { type: string }
+        body: { type: string }
+        category: { type: string, enum: [general, maintenance, event, emergency, festival] }
+        pinned: { type: boolean }
+        createdAt: { type: string, format: date-time }
+
+    NoticeInput:
+      type: object
+      required: [title, body, category]
+      properties:
+        title: { type: string, minLength: 1 }
+        body: { type: string, minLength: 1 }
+        category: { type: string, enum: [general, maintenance, event, emergency, festival] }
+        pinned: { type: boolean }
+
+    Amenity:
+      type: object
+      required:
+        - id
+        - name
+        - description
+        - capacity
+        - imageUrl
+        - createdAt
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        description: { type: string }
+        capacity: { type: integer }
+        imageUrl: { type: ["string", "null"] }
+        createdAt: { type: string, format: date-time }
+
+    AmenityInput:
+      type: object
+      required: [name, description, capacity]
+      properties:
+        name: { type: string, minLength: 1 }
+        description: { type: string }
+        capacity: { type: integer }
+        imageUrl: { type: string }
+
+    Booking:
+      type: object
+      required:
+        - id
+        - amenityId
+        - amenityName
+        - residentId
+        - residentName
+        - flatLabel
+        - date
+        - timeSlot
+        - status
+        - createdAt
+      properties:
+        id: { type: integer }
+        amenityId: { type: integer }
+        amenityName: { type: string }
+        residentId: { type: integer }
+        residentName: { type: string }
+        flatLabel: { type: string }
+        date: { type: string, format: date }
+        timeSlot: { type: string }
+        status: { type: string, enum: [confirmed, cancelled] }
+        createdAt: { type: string, format: date-time }
+
+    BookingInput:
+      type: object
+      required: [amenityId, residentId, date, timeSlot]
+      properties:
+        amenityId: { type: integer }
+        residentId: { type: integer }
+        date: { type: string, format: date }
+        timeSlot: { type: string, minLength: 1 }
+
+    BookingUpdate:
+      type: object
+      properties:
+        status: { type: string, enum: [confirmed, cancelled] }
