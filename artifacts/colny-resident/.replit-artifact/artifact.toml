@@ -1,0 +1,23 @@
+kind = "mobile"
+previewPath = "/resident-app/"
+title = "Colny Resident"
+version = "1.0.0"
+id = "artifacts/colny-resident"
+router = "expo-domain"
+
+[[services]]
+name = "expo"
+ensurePreviewReachable = "/status"
+paths = [ "/resident-app/" ]
+localPort = 25551
+
+[services.development]
+run = "pnpm --filter @workspace/colny-resident run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/colny-resident", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/colny-resident", "run", "serve" ]
+
+[services.env]
+PORT = "25551"
+BASE_PATH = "/resident-app/"
